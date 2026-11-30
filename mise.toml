@@ -2,6 +2,7 @@
 "aqua:runkids/skillshare" = "latest"
 hk = { version = "2", workflow = "release.yml" }
 "npm:@fission-ai/openspec" = "latest"
+node = "latest"
 
 [settings]
 skills.dir = ".agents/skills"
@@ -38,6 +39,10 @@ run = [
   { task = "skills:skillshare" },
   { task = "skills:openspec" },
 ]
+
+[tasks.test]
+description = "Run the tests"
+run = "node --test"
 
 [tasks.setup]
 description = "Sync agent skills and install git hooks (skipped in CI)"

@@ -1,0 +1,6 @@
+name = "windows-terminal"
+api = 1
+description = "Apply the theme to Windows Terminal"
+version = "0.1.0"
+platforms = ["windows"]
+palette = true

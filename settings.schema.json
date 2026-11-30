@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "properties": {
+    "settings_path": {
+      "description": "Windows Terminal's settings.json, when it is not at a default place",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

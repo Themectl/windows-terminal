@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "properties": {
+    "scheme_url": {
+      "description": "Windows Terminal color scheme file: an https:// URL",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}
