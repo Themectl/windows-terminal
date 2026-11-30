@@ -43,12 +43,22 @@ Changes go through OpenSpec: `/opsx:propose`, `/opsx:apply`,
   that holds only a scheme named `themectl`. No profiles in the fragment:
   Windows Terminal copies fragment profiles into `settings.json`.
 - The user sets once in `settings.json`: `profiles.defaults.colorScheme =
-  "themectl"` and `theme = "system"` (tab colors follow the OS
-  appearance; the Go version's custom tab colors are dropped).
+  "themectl"`. `check` warns only about this line.
+- Title bar: the plugin writes nothing for it, because fragments take only
+  profiles and schemes. The README has a one-time theme named `themectl`
+  whose `tab` and `tabRow` background is `terminalBackground`, so both
+  follow the scheme. The Go version's custom tab colors are dropped.
 - Reload: touch `settings.json` with `fs.touch` (new modified time, same
-  content). Tested on Windows 11: a fragment change alone does not reload;
-  touching `settings.json` does and leaves its content unchanged. Needs
-  `fs.touch` in the themectl core; feature-detect it.
+  content), only when the fragment content changed. Tested on Windows 11:
+  a fragment change alone does not reload; touching `settings.json` does
+  and leaves its content unchanged, also when it is a symlink.
+  Feature-detect `fs.touch`.
+- Settings files: each existing `settings.json` of the Store, Preview and
+  unpackaged install. The `settings_path` setting replaces all three.
+- `reset` does not touch `settings.json`.
 - Theme section: `windows-terminal = { scheme_url = "<scheme json url>" }`,
   fetched with `asset(url)`. Without a section, build the scheme from the
   palette. The old `theme_url` (tab colors) is no longer used.
+- Test with a sandbox: set `THEMECTL_CONFIG_DIR`, `THEMECTL_DATA_DIR` and
+  `THEMECTL_CACHE_DIR` to a temporary folder, so the real themectl config
+  stays as it is.
